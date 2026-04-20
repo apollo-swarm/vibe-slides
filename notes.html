@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speaker Notes · Git Basics</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --text: #1a1a1a;
+      --muted: #666;
+      --accent: #2d6a4f;
+      --card-bg: #fff;
+      --border: #e0e0e0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --accent: #52b788;
+        --card-bg: #161b22;
+        --border: #30363d;
+      }
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 1rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding: 1.5rem 0 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+    header h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    header p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+    .slide {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .slide-number {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .slide p {
+      font-size: 0.95rem;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 0;
+      margin-bottom: 1rem;
+      z-index: 10;
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    nav a:active {
+      background: var(--accent);
+      color: #fff;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Git Basics &mdash; Speaker Notes</h1>
+    <p>Vibe Coding for Business People</p>
+  </header>
+
+  <nav>
+    <a href="#s1">1</a>
+    <a href="#s2">2</a>
+    <a href="#s3">3</a>
+    <a href="#s4">4</a>
+    <a href="#s5">5</a>
+    <a href="#s6">6</a>
+    <a href="#s7">7</a>
+    <a href="#s8">8</a>
+    <a href="#s9">9</a>
+    <a href="#s10">10</a>
+  </nav>
+
+  <div id="s1" class="slide">
+    <div class="slide-number">Slide 1</div>
+    <p>Okay, before we dive in — quick reality check. You are not here to become developers. You are here so you can work with developers as peers. Now take a look at this curve. On the left, simple, small projects — landing pages, prototypes, marketing tools — that's mostly what I'll call Team Vibe today: product folks, business, design, people like you. On the right, the large, mature systems — banking back-ends, infrastructure, all of that — almost exclusively Team Dev territory. Now look at the middle. That's the peak. That's where most of the industry's work happens. And that's exactly where both teams work together. It's also where most of the friction lives. Most projects don't fail because of bad code — they fail because of communication between these two worlds. And Git? Git is the shared language. Once you understand Git, you understand how dev teams think, how they collaborate, and why they do things that at first look roundabout. That's the goal today.</p>
+  </div>
+
+  <div id="s2" class="slide">
+    <div class="slide-number">Slide 2</div>
+    <p>One thing before we start, and this is maybe the most important slide of the whole session. Team Vibe works with pro tools — Git, terminals, pipelines, issue trackers. These are developer tools, and they will stay developer tools. So please, do me a favor: do not try to memorize any of the commands I'm about to show you. Not git add, not git commit dash m, not any flags, not the command-line syntax. That's not your job. What I want you to take with you — and the only thing I want you to take with you — are the working principles and the concepts. Two worlds. Snapshots. Private versus public. History is never deleted. Pull before you work. That's what matters. Here's why: you're not going to a dev and saying 'please run git revert.' You're going to Claude Code and saying 'revert yesterday's changes' or 'pull the latest state before I continue.' Claude writes the command for you. You just need to bring the concept — to know that a thing called 'revert' exists, and when to reach for it. That's it. Concepts over commands.</p>
+  </div>
+
+  <div id="s3" class="slide">
+    <div class="slide-number">Slide 3</div>
+    <p>Part 1 — Git. We'll start with the fundamentals. Every software project is, at heart, just a folder. A workspace. Sub-folders, files, that's it. Here you see a typical project — a src folder for the code, docs for documentation, a README. Nothing magical. Now Git enters the picture. Git is a version control system. It sits next to this folder and tracks everything you do inside it. Every change becomes traceable. And — the real value — multiple people can work on this folder at the same time without overwriting each other. Sounds trivial. But think about a Dropbox folder where three people are editing at once. Who's been there? Exactly. Keeping a hierarchical folder structure in sync across several heads is surprisingly hard. And that's exactly the problem Git solves. Cleaner, more powerful, with clear rules.</p>
+  </div>
+
+  <div id="s4" class="slide">
+    <div class="slide-number">Slide 4</div>
+    <p>Now the first important distinction: local versus remote. Git is a distributed version control system. Distributed means: there's no classic server-client model. Instead you have two worlds — your local repository on your machine, and one or more remote repositories on some server. And here's the most important slide of the next five minutes: these two are equal. There's no original and no copy. If your laptop gets run over by a truck tomorrow and only GitHub is left — everything is there. The other way round too: if GitHub goes down tomorrow and you still have your local repo — everything is there. Every clone is a full repository with complete history. That's Git's superpower. By convention, the remote you originally cloned from is called origin. Remember origin. You'll hear the word a hundred times. One more important thing: GitHub is not Git. GitHub is simply a remote that happens to always be online. Same goes for GitLab, Bitbucket, and others. What's commercial about these platforms isn't Git itself — Git is open source — it's the social layer around it: issues, code reviews, CI pipelines. And one more thing: the fact that origin is the source of truth is not a technical fact but a social agreement. Your team agrees on it. Technically, every clone would be equally true.</p>
+  </div>
+
+  <div id="s5" class="slide">
+    <div class="slide-number">Slide 5</div>
+    <p>Commits. The heart of it all. A commit is a snapshot of the entire project at a point in time. Not just the change — the complete state. Think of save points in a video game: when you load a save, the whole level with every item and your character is back, not just the last move. Same with a commit. Each commit gets a unique hash — that cryptic string like a3f9c2e. That's its ID. And the beautiful part: commits are chained together. Every commit knows its predecessor — by pointing at its hash. This chain is your project's history. Complete. Tamper-evident. Fully traceable. So if you ever want to restore a state from three weeks ago — it's possible. It's there. In full. HEAD, which you see at the end, is simply a pointer to the current commit. 'Where you're currently standing.'</p>
+  </div>
+
+  <div id="s6" class="slide">
+    <div class="slide-number">Slide 6</div>
+    <p>Okay, now it gets interesting. Your local commit chain and the one on origin can diverge. Obviously — you keep working, make two or three local commits. The remote hasn't seen any of that yet. To sync them up, there's push. Push means: publish. Your local commits are pushed up to the remote. Now a key mental shift. The moment something is pushed, different rules apply. Before: everything is private, your playground. After: it's public. That's a social act, not just a technical one. What you get in return: your work is backed up. Others can build on it. Visible to everyone. What you give up: retroactive changes become harder, because others may already be building on your commits. Pipelines — meaning CI, CD, automated tests and deployments — start running. That costs time, money, and in the worst case deploys straight to production. History hygiene: pushed history shouldn't be rewritten. And the most important team agreement: whatever you push should run and be bug-free. The phrase to remember: commit is private, push is public. Commit often, push carefully.</p>
+  </div>
+
+  <div id="s7" class="slide">
+    <div class="slide-number">Slide 7</div>
+    <p>Now: the way back. You pushed a bug. Happens. Happens to all of us. The safe way to undo a commit is git revert. What revert does: it creates a new commit that reverses the change of the old one. The history stays fully intact. You see commits A through E here. We revert C. What happens? C stays in history — but a new commit E-prime is appended at the end that neutralises C's changes. Transparent. Traceable. No drama on the team. For multiple commits at once there's a range syntax, but that's rare. There are other mechanisms too — git reset and git checkout — more powerful, more dangerous. Reset cuts history. Checkout temporarily jumps to an old state. As a beginner, if you want to undo anything that's been pushed: always revert. Period. You'll learn the rest later once you're more comfortable. And if you're not sure — ask your dev. That's what they're there for.</p>
+  </div>
+
+  <div id="s8" class="slide">
+    <div class="slide-number">Slide 8</div>
+    <p>Pull. The command you'll use the most — and you'll use it before you even start working. git pull simply means: get me the team's current state. What happens: all new commits from origin are integrated into your local working state. The rule of thumb that saves you from 80 percent of problems: before I start working — one pull. One. Non-negotiable. Little footnote for later, so you don't drown when a dev explains something: pull does two things internally — fetch and merge. You don't need to understand it now. But when a dev uses those words, you'll know: ah, that's what pull does internally. That's it. That's pull.</p>
+  </div>
+
+  <div id="s9" class="slide">
+    <div class="slide-number">Slide 9</div>
+    <p>And now the finale. You've worked, something is ready. How does it make its way into the world? Two steps. Step one: commit. Commit means: I set a savepoint. Something I can return to any time. Private, local only, repeatable as often as you want. Step two: push. Push means: I publish this state. From now on, team rules apply — we remember slide four. Rule of thumb: commit early and often. Push when the state is solid. If you take only two things from this course: commit is for you, push is for the others. Consciously living this split makes you a great team member.</p>
+  </div>
+
+  <div id="s10" class="slide">
+    <div class="slide-number">Slide 10</div>
+    <p>One last thing — a gift you install once, use forever. Claude Code has a concept called slash-commands. You create a markdown file in ~/.claude/commands/ — for example project-history.md — paste the text you see on the right into it, save. Done. From now on, in any project on your machine, you can type slash-project-history and Claude will run it for you. What does it produce? A clean markdown table: every commit with its short hash, the timestamp in European format, whether it's already been pushed or still sits on your laptop, the commit message, and a one-line summary of what changed. Plus a note at the bottom — either 'uncommitted changes' with a quick description, or 'working tree clean.' This is exactly the kind of artifact you paste into a stand-up, a status update, or hand to a PM. You didn't type a single git command. You spoke the concepts — hash, push, commit, status — Claude ran the commands. That's the whole point of today. Concepts over commands. Alright. Questions, then we open a real repo and run this thing live.</p>
+  </div>
+
+  <footer>
+    <a href="./">Back to Slides</a>
+  </footer>
+</body>
+</html>
